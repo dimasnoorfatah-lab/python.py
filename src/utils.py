@@ -1,19 +1,11 @@
-"""
-Modul Utilitas - Dikerjakan oleh Anggota 4
-Tugas: fungsi bantu (format rupiah dan validasi input angka).
-"""
+"""Format dan validasi angka."""
+
+def angka(teks):
+    n = int((teks or "").replace("Rp", "").replace(".", "").replace(",", "").strip())
+    if n <= 0:
+        raise ValueError
+    return n
 
 
 def rupiah(n):
-    return "Rp {:,}".format(n).replace(",", ".")
-
-
-def input_angka(pesan):
-    while True:
-        try:
-            nilai = int(input(pesan))
-            if nilai > 0:
-                return nilai
-            print("Jumlah harus lebih dari 0.")
-        except ValueError:
-            print("Masukkan angka yang valid.")
+    return ("-" if n < 0 else "") + f"Rp {abs(n):,}".replace(",", ".")
